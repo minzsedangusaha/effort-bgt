@@ -246,7 +246,7 @@ class AIEvasionEngine {
                 for (const sig of signatures) {
                     if (sig.includes(':')) {
                         const [header, value] = sig.split(':');
-                        if (response.headers[header.trim()]?.includes(value.trim())) {
+                        if (response.headers[header.trim()] && response.headers[header.trim()].includes(value.trim())) {
                             return { cdn };
                         }
                     } else if (response.headers[sig] || response.headers['set-cookie']?.some(c => c.includes(sig))) {
